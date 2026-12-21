@@ -11,9 +11,10 @@ import org.junit.Test;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Proxy;
-import java.util.Map;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 
@@ -210,6 +211,9 @@ public class NamedPetsPluginMenuTest
 		NamedPetsConfigManager manager = new NamedPetsConfigManager(plugin, null)
 		{
 			@Override
+			public List<Integer> getAllSavedPetIds() { return new ArrayList<>(savedNames.keySet()); }
+
+			@Override
 			public String getSavedPetName(int petId) { return savedNames.get(petId); }
 
 			@Override
@@ -260,6 +264,36 @@ public class NamedPetsPluginMenuTest
 			assertEquals("<col=ffff00>" + customNames[i], created.get(i * 2).target);
 			assertEquals(MenuAction.RUNELITE, created.get(i * 2 + 1).type);
 		}
+	}
+
+	@Test
+	public void mayorOfCatherbyUsesItsPohIdForNamingWithoutAFollower() throws Exception
+	{
+		int mayorId = NpcID.POH_FISHBOWL_MAYOR_OF_CATHERBY;
+		NPC mayor = stubNpc(mayorId, "Mayor of Catherby");
+		AtomicReference<String> target = new AtomicReference<>("<col=ffff00>Mayor of Catherby");
+		MenuEntry[] entries = {stubMenuEntry(mayor, target)};
+		Map<Integer, String> savedNames = new HashMap<>();
+		List<CreatedMenuEntry> created = new ArrayList<>();
+		NamedPetsPlugin plugin = pluginWithMenu(null, entries, savedNames, true, true, created);
+		plugin.addNewPOHPetToRenderList(mayor);
+		MenuOpened opened = new MenuOpened();
+		opened.setMenuEntries(entries);
+
+		plugin.onMenuOpened(opened);
+
+		assertEquals(1, created.size());
+		assertEquals("Name", created.get(0).option);
+		assertEquals("<col=ffff00>Mayor of Catherby", created.get(0).target);
+
+		savedNames.put(mayorId, "Bubbles");
+		created.clear();
+		plugin.onMenuOpened(opened);
+
+		assertEquals("<col=ffff00>Bubbles", target.get());
+		assertEquals(2, created.size());
+		assertEquals("Name", created.get(0).option);
+		assertEquals("Color Name", created.get(1).option);
 	}
 
 	@Test

@@ -84,18 +84,11 @@ public class NamedPetsOverlay extends Overlay
         }
     }
 
-    /**
-     * POH pet ids are different to follower NPC pet IDs. We must find a mapping
-     * between the two to successfully find the appropriate set name for a POH pet.
-     * @param graphics Graphics2D for rendering
-     */
     private void renderPOHPetNames(Graphics2D graphics) {
         for (NPC pohPet : plugin.getPOHPetRenderList()) {
-            // Only use the follower NPC id for naming, retrieving.
-
-            int followerPetId = configManager.getPOHFollowerPetId(pohPet);
-            if (followerPetId != -1) {
-                renderPetName(graphics, pohPet, followerPetId);
+            int petId = configManager.getPOHFollowerPetId(pohPet);
+            if (petId != -1) {
+                renderPetName(graphics, pohPet, petId);
             }
         }
     }

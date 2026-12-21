@@ -16,7 +16,7 @@ Table of contents:
 ---
 
 ### How to name your pet
-Make your pet follow you, then right click to open the menu options.
+Right-click your follower and select **Name**. With **Name POH pets** enabled, you can also right-click supported pets in your player-owned house, including the Mayor of Catherby, and select **Name**.
 
 <div>
   <img src="https://github.com/pappymint/named-pets-runelite/assets/80610660/403e01e3-981d-4823-9184-d16d94739d4a" height="300px" />
@@ -51,7 +51,6 @@ To remove the pets name, rename it and leave the name BLANK.
 * Customisable font sizing
 * Reset name config for one pet
 * One-click button to reset all pet names
-* Ability to name and show pets in POHs
 * Support emojis in pet names
 
 ---
