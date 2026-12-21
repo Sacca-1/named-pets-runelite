@@ -83,6 +83,9 @@ public class NamedPetsConfigManager {
     /** Resolve POH variants before falling back to NPC names shared by multiple pets. */
     static int resolveFollowerPetId(int pohPetId) {
         switch (pohPetId) {
+            case NpcID.POH_FISHBOWL_MAYOR_OF_CATHERBY:
+                // The Mayor has no follower variant, so its POH ID is the configuration key.
+                return pohPetId;
             case NpcID.POH_SKILLPET_THIEVING:
                 return NpcID.SKILLPET_THIEVING;
             case NpcID.POH_SKILLPET_THIEVING_PANDA:
